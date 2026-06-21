@@ -1,0 +1,61 @@
+?loc = Mushroom forest
+
+  ?item.GetCooldown(＂blade＂) <= 0
+  ^ & foe.count > 5
+  ^ & item.CanActivate()
+    equip Blade of the Fallen God
+    activate R
+
+  /?harvest.distance < 7
+    equipL moo
+    equipR hat
+
+    ?item.GetCooldown(＂hatchet＂) <= 0
+      activate R/
+
+  ?summon.GetId() ! ＂Voidweaver＂ &
+  ^ item.CanActivate()
+    equipL E
+    equipR com
+    activate L
+
+  :?foe.buffs.count > 2
+  ^ &　item.GetCooldown(＂wand_vigor＂) <= 0
+    equipL reset wand +1
+    equipR com
+    activate L
+
+  :?pickup.distance < 6
+    equipL star
+    equipR comp 10
+
+  :?foe.distance >= 23
+    equipL tri
+    equipR compo10
+
+  :?foe.distance < 23 & foe = boss
+    equip re
+
+  :?foe.distance < 23
+    equip poison 
+
+  :?foe = boss & foe.distance < 7
+    equipL ice
+    equipR d
+
+  :?hp < 30 & foe.distance > 23
+    equipL o
+    equipR com
+
+  :?item.GetCooldown(＂dash＂) > 0
+  ^ & foe.distance > 9
+    equipL s
+    equipR bash
+
+  :?foe.distance > 9
+    equipL s
+    equipR dash *10
+
+  :?foe.distance <= 9
+    equipL big poison s
+    equipR big fire s
