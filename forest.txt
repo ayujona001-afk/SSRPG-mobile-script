@@ -6,7 +6,7 @@
     equip Blade of the Fallen God
     activate R
 
-  /?harvest.distance < 7
+  ?harvest.distance < 7
     equipL moo
     equipR hat
 
@@ -27,11 +27,11 @@
 
   :?pickup.distance < 6
     equipL star
-    equipR comp 10
+    equipR comp
 
   :?foe.distance >= 23
     equipL tri
-    equipR compo10
+    equipR compo
 
   :?foe.distance < 23 & foe = boss
     equip re
